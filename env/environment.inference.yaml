@@ -1,0 +1,14 @@
+# VideoPkg inference / tool-host environment (agent loop + videoagent_tools experts).
+#   conda env create -f env/environment.inference.yaml -n videopkg-infer
+#   conda activate videopkg-infer && pip install -e .        # from the release root
+# Exact pip versions: env/requirements.inference.txt; full lock: env/lock/pip-freeze.inference.txt
+# Validated on Linux x86_64 (Ubuntu 22.04, glibc 2.35).  CPU-only works; GPUs are used
+# by the perception experts when visible (torch cu128 wheels).
+name: videopkg-infer
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.13
+  - pip
+  - pip:
+      - -r requirements.inference.txt

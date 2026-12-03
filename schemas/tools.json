@@ -1,0 +1,84 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "python",
+      "description": "Execute Python code in a sandboxed container. A preinstalled package `videoagent_tools` exposes video functions (list_clips / split_clips / search_clips / describe_clip / transcribe_clip / build_overview / watch_clip / inspect_frame / locate_in_frame / crop_frame) — `import videoagent_tools` and call them; use `help(videoagent_tools.<fn>)` for exact signatures. Publish model-visible media via agent_io.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Python source code to execute."
+          },
+          "timeout_s": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3600,
+            "description": "Wall-clock budget in seconds. Default 1800s."
+          }
+        },
+        "required": [
+          "code"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "web_search",
+      "description": "Search the web via Google. Supports multiple search types: 'search' (web), 'images' (image search), 'lens' (reverse image search), 'news', 'videos', 'places', 'shopping', 'scholar', 'patents'. For 'lens', put what you want to search in `query`: an image URL, the name of an image file your `python` code saved in the sandbox (e.g. 'crop.png' — the bare filename, no directory), or a moment of the video in absolute seconds (e.g. '337') to reverse-image-search that whole frame at full resolution. Image search results are downloaded and returned for direct inspection.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query text. For 'lens' this is what to search, in one of three forms. (1) An image URL. (2) The bare filename of an image your `python` code wrote in the sandbox, such as 'crop.png' — use this to search a REGION, after `crop_frame(..., output_path='crop.png')`. (3) A moment of the video in absolute seconds, such as '337' — use this to search the WHOLE frame, which is what you want when the surroundings are the clue (identifying a place, a building, a landmark). Times shown inside a `watch_clip` result are 0-based within that clip, so add that call's `start` to get absolute seconds; the result echoes back the second it actually decoded, so check it matches the moment you meant."
+          },
+          "search_type": {
+            "type": "string",
+            "enum": [
+              "search",
+              "images",
+              "lens",
+              "news",
+              "videos",
+              "places",
+              "shopping",
+              "scholar",
+              "patents"
+            ],
+            "description": "Type of search. Default 'search'."
+          },
+          "num": {
+            "type": "integer",
+            "description": "Number of results to return (default 10, max 20)."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "link_reader",
+      "description": "Read the contents of a web page. Returns at most 8,000 characters of raw text, with truncation marked.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Full http(s) URL of the page to read."
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    }
+  }
+]

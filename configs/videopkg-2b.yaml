@@ -1,0 +1,101 @@
+# VideoPkg-2B inference — default run configuration.
+#
+# The defaults are the settings VideoPkg-2B is meant to be run with
+# (documented per key).  Relative paths are resolved against
+# the release root.
+
+model:
+  # Any OpenAI-compatible chat-completions endpoint serving models/VideoPkg-2B.
+  # scripts/serve_vllm.sh starts one with the recommended server settings.
+  base_url: http://127.0.0.1:8000/v1
+  name: VideoPkg-2B            # must equal the server's --served-model-name
+  api_key: EMPTY               # or env VIDEOPKG_API_KEY
+  request_timeout_s: 1800
+  # Prompt-token counting before each turn (needed for the 262,144-token budget):
+  #   vllm_tokenize  POST <server>/tokenize with the full messages (exact, vLLM only)
+  #   none           no pre-count; rely on the server's max_model_len (262144)
+  count_tokens: vllm_tokenize
+
+generation:
+  # Greedy decoding.
+  temperature: 0.0
+  top_p: 1.0
+  top_k: -1
+  seed: null
+
+budget:
+  total_tokens: 262144          # prompt + all generated tokens
+  max_tokens_per_turn: 8192    # per assistant turn
+  max_model_calls: 20          # including the closure turns
+  closure_trigger_calls: 18    # closure starts once 18 calls were made
+  closure_reserve_tokens: 1536 # kept free for the closure
+  max_tool_calls_per_turn: 8   # executed sequentially
+  sample_timeout_s: 7200       # wall-clock limit per sample
+  closure_reserve_s: 180       # time kept for the closure
+  stop_at_boxed: true          # a turn ends at its first \boxed{...}
+
+closure:
+  # Soft closure turn (reminder), then a prefilled answer.
+  reminder: "This is the final answer turn. Do not call any more tools. Use the evidence already available to answer the original question. End your response with the final answer inside \\boxed{}."
+  reminder_max_tokens: 512
+  answer_prefix: "Therefore, the answer is \\boxed{"
+  prefix_max_tokens: 128
+
+prompt:
+  # 50 equivalent system prompts (index -> text); pick one per run or per sample.
+  system_prompts: configs/system_prompts.json
+  system_prompt_index: 0       # 0..49, or "hash" = derived from the sample id
+
+media:
+  # How video / image files reach the model server:
+  #   file    file:///abs/path   (server must see the same filesystem and run
+  #                               with --allowed-local-media-path)
+  #   base64  data:...;base64    (works with a remote server; large requests)
+  transport: file
+  # First-turn video = a proxy re-encoded to the model's input format:
+  # 2 fps, or 2048/duration fps for videos longer than 1024 s, width <= 896, H.264 crf 28, no audio, original timestamps.
+  proxy:
+    fps: 2
+    max_frames: 2048
+    max_width: 896
+    crf: 28
+    threads: 2
+  cache_dir: null              # default: <output_dir>/_proxy_cache
+
+tools:
+  # video_web = python + web_search + link_reader (the tool set VideoPkg-2B
+  # expects).  video = python only (the model never sees the web tools).
+  toolset: video_web
+  schema_file: schemas/tools.json
+  sandbox:
+    image: cavh-sandbox:latest
+    docker_host: null          # default: $DOCKER_HOST, else the docker default
+    sessions_root: null        # default: /tmp/videopkg_sessions (keep it SHORT: the bridge
+                               # socket path must fit in 107 bytes; must be visible to
+                               # the model server when media.transport=file)
+    default_timeout_s: 1800    # video_sandbox default_timeout_s
+    publish_video_fps: 1.0     # VS_PUBLISH_VIDEO_FPS
+    # Container limits (cavh defaults).
+    memory_mb: 512
+    cpus: 1.0
+    pids_limit: 128
+  experts:
+    devices: auto              # auto = all visible GPUs | cpu | "0,1"
+    weights_dir: models/experts
+    # describe_clip / inspect_frame call a VLM; null = reuse model.base_url /
+    # name / api_key (VideoPkg-2B itself).
+    llm_base_url: null
+    llm_model: null
+    llm_api_key: null
+    llm_max_tokens: 4096
+  web:
+    # When search / reader credentials are missing:
+    #   error        refuse to start (default)
+    #   unavailable  keep the tools in the schema; every call returns an
+    #                explicit "unavailable" error to the model
+    on_missing_credentials: error
+    link_reader_max_output_chars: 8000
+
+run:
+  output_dir: outputs
+  concurrency: 1

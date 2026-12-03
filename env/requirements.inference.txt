@@ -1,0 +1,36 @@
+# VideoPkg-2B inference / tool-host environment (Python 3.12, Linux x86_64).
+# Install:  pip install -r env/requirements.inference.txt
+#           (torch wheels come from the PyTorch cu128 index declared below)
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+# --- deep learning stack for the perception experts -------------------------
+torch==2.10.0+cu128
+torchvision==0.25.0+cu128
+torchaudio==2.10.0+cu128
+transformers==5.5.0
+tokenizers==0.22.2
+huggingface-hub==1.10.0
+safetensors==0.8.0
+# LanguageBind needs peft -> accelerate (without accelerate it fails to import).
+peft==0.19.1
+accelerate==1.15.0
+einops==0.8.2
+
+# --- media -------------------------------------------------------------------
+numpy==2.3.5
+pillow==12.2.0
+opencv-contrib-python-headless==4.13.0.92
+decord==0.6.0
+
+# --- tools / agent -------------------------------------------------------------
+httpx==0.28.1
+requests==2.33.1
+openai==2.29.0
+pydantic==2.13.4
+pydantic-settings==2.13.1
+pyyaml==6.0.3
+docker==7.1.0
+packaging==26.2
+# Optional: S3-compatible upload for web_search(lens) on a local image / video frame
+# (CAVH_LENS_UPLOAD=s3).  Not needed for public_dir or for lens on image URLs.
+boto3==1.44.12

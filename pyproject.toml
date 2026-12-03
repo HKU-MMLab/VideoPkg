@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "videopkg-infer"
+version = "0.1.0"
+description = "VideoPkg-2B inference with the CAVH tool harness"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+# Validated versions are pinned in env/requirements.inference.txt; these are the
+# runtime imports of the package (torch comes from the PyTorch index).
+dependencies = [
+    "torch",
+    "torchvision",
+    "torchaudio",
+    "transformers==5.5.0",
+    "peft",
+    "accelerate",
+    "einops",
+    "numpy",
+    "pillow",
+    "opencv-contrib-python-headless",
+    "decord",
+    "httpx",
+    "requests",
+    "openai",
+    "pydantic>=2",
+    "pydantic-settings>=2",
+    "pyyaml",
+    "docker>=7",
+    "packaging",
+]
+
+[project.optional-dependencies]
+s3 = ["boto3"]                       # web_search(lens) on local images via S3-compatible storage
+
+[project.scripts]
+videopkg-infer = "videopkg_infer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["videopkg_infer*", "cavh*"]
+
+[tool.setuptools.package-data]
+"cavh.video" = ["vendor/**/*"]

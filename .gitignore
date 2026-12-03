@@ -1,0 +1,31 @@
+# Local credentials; commit only the configuration template.
+.env
+.env.*
+!.env.example
+
+# Downloaded models, expert weights, and sandbox images.
+/models/
+/experts/
+/checkpoints/
+/ckpt/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+
+# Generated outputs, videos, and local caches.
+/outputs/
+/examples/videos/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.cache/
+.DS_Store

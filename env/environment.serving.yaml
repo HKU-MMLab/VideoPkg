@@ -1,0 +1,14 @@
+# VideoPkg model-serving environment (vLLM 0.25.0 serving models/VideoPkg-2B).
+#   conda env create -f env/environment.serving.yaml -n videopkg-serve
+#   conda activate videopkg-serve && bash scripts/serve_vllm.sh
+# Exact pip versions: env/requirements.serving.txt; full lock: env/lock/pip-freeze.serving.txt
+# Needs an NVIDIA GPU and a CUDA 13 capable driver (>= 580), or the CUDA 13
+# forward-compat libraries on older data-center drivers (see env/system-dependencies.yaml).
+name: videopkg-serve
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.13
+  - pip
+  - pip:
+      - -r requirements.serving.txt

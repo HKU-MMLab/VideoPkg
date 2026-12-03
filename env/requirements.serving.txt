@@ -1,0 +1,22 @@
+# VideoPkg-2B model-serving environment (vLLM), Python 3.12, Linux x86_64, CUDA 13.0.
+# Kept separate from the tool environment because vLLM 0.25 pins torch 2.11 /
+# transformers >= 5.5.3, while the perception experts were validated on
+# torch 2.10 / transformers 5.5.0.
+#
+#   pip install -r env/requirements.serving.txt
+--extra-index-url https://download.pytorch.org/whl/cu130
+
+vllm==0.25.0
+torch==2.11.0+cu130
+torchvision==0.26.0+cu130
+torchaudio==2.11.0+cu130
+torchcodec==0.14.0+cu130
+transformers==5.13.1
+tokenizers==0.22.2
+safetensors==0.8.0
+flashinfer-python==0.6.13
+flashinfer-cubin==0.6.13
+numpy==2.3.5
+pillow==12.3.0
+av==18.0.0
+opencv-python-headless==5.0.0.93

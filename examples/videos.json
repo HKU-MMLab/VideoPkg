@@ -1,0 +1,64 @@
+[
+ {
+  "id": "lvbench_4303",
+  "file": "videos/2LH3JCGkEBU.mp4",
+  "benchmark": "LVBench",
+  "url": "https://www.youtube.com/watch?v=2LH3JCGkEBU",
+  "answer": "C",
+  "recorded_with": {
+   "sha256": "12cc822e7c42b71c0cf62f3af9ecfde57b38928515f90a38296fc1f03a404b4e",
+   "bytes": 1261424818,
+   "duration_s": 4381.28,
+   "width": 1280,
+   "height": 720,
+   "codec": "h264",
+   "note": "LVBench download re-encoded: ffmpeg -i <download> -an -c:v libx264 -preset veryfast -crf 20"
+  }
+ },
+ {
+  "id": "lvbench_778",
+  "file": "videos/RjDrZkBwzho.mp4",
+  "benchmark": "LVBench",
+  "url": "https://www.youtube.com/watch?v=RjDrZkBwzho",
+  "answer": "B",
+  "recorded_with": {
+   "sha256": "fbd01d393b6d320aaa9733c437878a6a68c27ad329cd8646dfe0f5f32671a94f",
+   "bytes": 715703031,
+   "duration_s": 4434.72,
+   "width": 1280,
+   "height": 720,
+   "codec": "h264",
+   "note": "LVBench download re-encoded: ffmpeg -i <download> -an -c:v libx264 -preset veryfast -crf 20"
+  }
+ },
+ {
+  "id": "longvideobench_vEy6tcU6eLU_1",
+  "file": "videos/vEy6tcU6eLU.mp4",
+  "benchmark": "LongVideoBench (validation)",
+  "url": "https://www.youtube.com/watch?v=vEy6tcU6eLU",
+  "answer": "B",
+  "recorded_with": {
+   "sha256": "2f91b65d7f5d6133231ae1e164dd26c69cc7970765f6edc1c707cf94aa86d661",
+   "bytes": 49588541,
+   "duration_s": 1150.524,
+   "width": 1280,
+   "height": 720,
+   "codec": "h264"
+  }
+ },
+ {
+  "id": "videodr_222",
+  "file": "videos/leCbTAqbnH8.mp4",
+  "benchmark": "VideoDR",
+  "url": "https://www.youtube.com/watch?v=leCbTAqbnH8",
+  "answer": "1998",
+  "recorded_with": {
+   "sha256": "4e6c349c96350eda59cb9ba5b4e53d06dac921cd44399a529e14c48ddf2c661d",
+   "bytes": 1988141374,
+   "duration_s": 627.534,
+   "width": 3840,
+   "height": 2160,
+   "codec": "av1"
+  }
+ }
+]

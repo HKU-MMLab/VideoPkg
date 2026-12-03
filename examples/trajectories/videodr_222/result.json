@@ -1,0 +1,22 @@
+{
+ "id": "videodr_222",
+ "status": "completed",
+ "answer": "1998",
+ "finish_reason": "answer",
+ "error": null,
+ "tool_statuses": {
+  "ok": 3
+ },
+ "tool_failures": [],
+ "helper_calls": {
+  "crop_frame": 2
+ },
+ "helper_failures": [],
+ "final_text": "The cropped sign confirms the line is the Airport Express (MTR), which runs from Hong Kong Station in the city centre to Hong Kong International Airport. Multiple sources (Wikipedia, Baidu Baike, MTR) state the Airport Express began service on 6 July 1998, the day the new Hong Kong International Airport opened.\n\n\\boxed{1998}",
+ "completion_origin": "natural",
+ "model_calls": 3,
+ "tool_calls": 3,
+ "rejected_observations": [],
+ "media_failures": [],
+ "wall_seconds": 589.08
+}
