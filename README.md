@@ -13,7 +13,7 @@ The University of Hong Kong · Tencent · Zhejiang University · Peking Universi
 <a href="https://huggingface.co/gogoduan/CAVH-Sandbox"><img src="https://img.shields.io/badge/Hugging_Face-CAVH_Sandbox-0EA5E9?style=for-the-badge&logo=docker&logoColor=white" alt="Download CAVH Sandbox"></a>
 <br>
 <a href="#data"><img src="https://img.shields.io/badge/DATA-Coming_Soon-8B5CF6?style=for-the-badge&logo=huggingface&logoColor=white" alt="Data coming soon"></a>
-<a href="https://arxiv.org/abs/2612.06392"><img src="https://img.shields.io/badge/arXiv-Coming_Soon-B31B1B?style=for-the-badge&logo=arxiv" alt="arXiv:2612.06392"></a>
+<a href="https://arxiv.org/abs/2612.06392"><img src="https://img.shields.io/badge/arXiv-2612.06392-B31B1B?style=for-the-badge&logo=arxiv" alt="arXiv:2612.06392"></a>
 <a href="https://www.apache.org/licenses/LICENSE-2.0"><img src="https://img.shields.io/badge/License-Apache_2.0-10B981?style=for-the-badge&logo=apache&logoColor=white" alt="Apache 2.0 license"></a>
 
 [Overview](#overview) · [Results](#results) · [Trajectories](#videopkg-in-action) · [Downloads](#downloads) · [Data](#data) · [Quick Start](#quick-start) · [Examples](#examples) · [Configuration](#configuration-and-external-services)
