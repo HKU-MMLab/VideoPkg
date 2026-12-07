@@ -452,14 +452,6 @@ VideoPkg/
 
 **Coming Soon.** Training data and teacher trajectories for video understanding and video deep research will be released here.
 
-## Paper
-
-**VideoPkg: Bringing Code-as-Action to Small Video Agents**
-
-The paper introduces the helper package and CAVH, describes teacher-trajectory construction with correctness and evidence-grounding filtering, and studies SFT and RL for a 2B video agent. It compares structured tool calling, Python-only execution, and Python with VideoPkg, and analyzes learning from failed interactions and computations beyond predefined helpers.
-
-**arXiv: coming soon.** The paper link and BibTeX citation will be added here when the preprint is available.
-
 ## License
 
 VideoPkg code and VideoPkg-2B are released under the **[Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)**.
